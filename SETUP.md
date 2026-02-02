@@ -54,20 +54,21 @@ npm run worker       # worker BullMQ (opcional; Redis obrigatório)
 
 ### Build em VPS com pouca RAM
 
-Se o build falhar com `JavaScript heap out of memory`:
+Se o build travar ou falhar com `JavaScript heap out of memory`:
 
-1. **Use o script com mais memória:** `npm run build:vps`
-2. **Ou adicione swap** (recomendado em VPS com < 2GB RAM):
+**Solução recomendada: build no seu PC e envie para a VPS**
+
+Veja o passo a passo em [deploy/DEPLOY-VPS.md](deploy/DEPLOY-VPS.md). Resumo:
+1. No PC: `npm run build`
+2. Envie a pasta `.next` e arquivos do projeto para a VPS (WinSCP, scp ou `./deploy/sync-to-vps.sh`)
+3. Na VPS: `npm ci --omit=dev` + `npx prisma generate` + `pm2 restart all`
+
+**Alternativa:** adicionar swap e tentar `npm run build:vps` na VPS:
 
 ```bash
-# Criar arquivo de swap de 2GB
-sudo fallocate -l 2G /swapfile
-sudo chmod 600 /swapfile
-sudo mkswap /swapfile
-sudo swapon /swapfile
+sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
 echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
-
-# Depois rode: npm run build:vps
+npm run build:vps
 ```
 
 ## 6. Webhooks
