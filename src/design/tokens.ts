@@ -147,15 +147,14 @@ export const tokens = {
     },
   },
 
-  // Tipografia Apple (usando Inter como alternativa web ao SF Pro)
+  // Tipografia: system fonts (sem dependência de Google Fonts no build)
   typography: {
     fontFamily: {
       sans: [
-        "Inter",
         "-apple-system",
         "BlinkMacSystemFont",
-        "SF Pro Display",
-        "SF Pro Text",
+        "Segoe UI",
+        "Roboto",
         "Helvetica Neue",
         "Helvetica",
         "Arial",
