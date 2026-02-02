@@ -52,6 +52,24 @@ npm run build && npm run start   # produção
 npm run worker       # worker BullMQ (opcional; Redis obrigatório)
 ```
 
+### Build em VPS com pouca RAM
+
+Se o build falhar com `JavaScript heap out of memory`:
+
+1. **Use o script com mais memória:** `npm run build:vps`
+2. **Ou adicione swap** (recomendado em VPS com < 2GB RAM):
+
+```bash
+# Criar arquivo de swap de 2GB
+sudo fallocate -l 2G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+
+# Depois rode: npm run build:vps
+```
+
 ## 6. Webhooks
 
 - **Stripe**: aponte o webhook do Stripe para `https://seu-dominio/api/webhooks/stripe` (eventos: `checkout.session.completed`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.payment_failed`).
