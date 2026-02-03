@@ -1,8 +1,19 @@
 /**
  * Cria o primeiro usuário SUPER_ADMIN (tenantId=null).
  * Uso: EMAIL=admin@exemplo.com PASSWORD=senha123 NAME="Admin" npx tsx scripts/create-super-admin.ts
- *      (certifique-se de que DATABASE_URL está em .env ou no ambiente)
  */
+import { readFileSync, existsSync } from "fs";
+import { resolve } from "path";
+
+// Carrega .env se existir
+const envPath = resolve(process.cwd(), ".env");
+if (existsSync(envPath)) {
+  for (const line of readFileSync(envPath, "utf8").split(/\r?\n/)) {
+    const m = line.match(/^([^#=]+)=(.*)$/);
+    if (m) process.env[m[1].trim()] = m[2].trim().replace(/^["']|["']$/g, "");
+  }
+}
+
 import { hashPassword } from "better-auth/crypto";
 import { PrismaClient } from "@prisma/client";
 
